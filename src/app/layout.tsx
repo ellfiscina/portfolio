@@ -1,18 +1,14 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
 import './globals.css';
 
 import type { Metadata } from 'next';
-import { Roboto } from 'next/font/google';
+import { Inter } from 'next/font/google';
 
-const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '700'],
-  display: 'swap',
-});
+const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Ellen Fiscina | Portfolio',
-  description: 'Ellen Fiscina, full stack developer and crafter.',
+  description:
+    'Ellen Fiscina, full stack developer and crafter. Projects, skills and how to get in touch.',
 };
 
 export default function RootLayout({
@@ -21,8 +17,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang='en'>
-      <body className={roboto.className}>{children}</body>
+    <html lang='en' data-scroll-behavior='smooth'>
+      <body className={inter.className}>{children}</body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio site built with [Next.js](https://nextjs.org) (App Router), React, TypeScript and React Bootstrap.
+Personal portfolio site built with [Next.js](https://nextjs.org) (App Router), React and TypeScript, styled with plain CSS (global tokens in `src/app/globals.css` and a CSS module per component).
 
 ## Development
 
@@ -17,6 +17,10 @@ npm run lint    # ESLint + Prettier
 ## Deploying to Vercel
 
 Import the repository in Vercel. It detects Next.js automatically; no environment variables or extra configuration are needed. The home page is static and is regenerated once a day (`revalidate` in `src/app/page.tsx`) so the age in the About section stays current.
+
+## Editing content
+
+Text, projects, skills, hobbies and social links live in `src/lib/data.ts`. To feature another live project, add an entry to `featuredProjects` with its `url` and `repo`.
 
 ## Credits
 
