@@ -1,114 +1,65 @@
-'use client';
-
-import './about.css';
-
-import { faEnvelope, faPhone } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Image from 'next/image';
-import Button from 'react-bootstrap/Button';
-import Col from 'react-bootstrap/Col';
-import Container from 'react-bootstrap/Container';
-import ListGroup from 'react-bootstrap/ListGroup';
-import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
-import Row from 'react-bootstrap/Row';
-import Tooltip from 'react-bootstrap/Tooltip';
 
-import me3 from '@/assets/me3.jpg';
-import { type AboutItem, hobbies, skillIcons } from '@/lib/data';
+import { type Fact, hobbies, skills } from '@/lib/data';
 
-function ContactIcon({ label }: { label: string }) {
-  if (label === 'Phone') {
-    return (
-      <a href='tel:+4676-011-0358' className='About-icon' aria-label='Call'>
-        <FontAwesomeIcon widthAuto icon={faPhone} />
-      </a>
-    );
-  }
-  if (label === 'Email') {
-    return (
-      <a
-        href='mailto:ellfiscina@gmail.com'
-        className='About-icon'
-        aria-label='Send email'
-      >
-        <FontAwesomeIcon widthAuto icon={faEnvelope} />
-      </a>
-    );
-  }
-  return null;
-}
+import styles from './about.module.css';
 
-export default function About({ about }: { about: AboutItem[] }) {
+export default function About({ facts }: { facts: Fact[] }) {
   return (
-    <Container className='About' id='about' fluid='md'>
-      <h2 className='Section-title'>
-        About <span className='highlight'>me</span>
-      </h2>
-      <p>
-        I&apos;m a full stack developer and a crafter. I like to try new things
-        and experiment with different technologies.
-      </p>
-      <Row>
-        <Col xs={12} md={4}>
-          <ListGroup variant='flush'>
-            {about.map((a) => (
-              <ListGroup.Item key={a.label}>
-                <p className='About-list'>
-                  <b>{a.label}:</b>{' '}
-                  <span>
-                    {a.value} <ContactIcon label={a.label} />
-                  </span>
-                </p>
-              </ListGroup.Item>
-            ))}
-          </ListGroup>
-          <Button className='About-btn'>Download CV</Button>
-        </Col>
-        <Col className='About-image' xs={12} md={4}>
-          <Image
-            src={me3}
-            alt='Ellen Fiscina'
-            className='img-fluid'
-            sizes='(min-width: 768px) 33vw, 100vw'
-          />
-        </Col>
-        <Col className='About-skills' xs={12} md={4}>
-          <h5>My Skills</h5>
-          <div className='About-skills-icons'>
-            {skillIcons.map((icon) => (
-              <div key={icon.name}>
-                <Image
-                  src={icon.image}
-                  alt={icon.name}
-                  title={icon.name}
-                  width={32}
-                  height={32}
-                />
+    <section id='about' className={`section ${styles.about}`}>
+      <div className={`container ${styles.grid}`}>
+        <div>
+          <span className='eyebrow'>About me</span>
+          <h2 className='section-title'>
+            Developer by trade, crafter at heart.
+          </h2>
+          <p className='section-lead'>
+            I&apos;m a full stack developer and a crafter. I like to try new
+            things and experiment with different technologies, and a lot of what
+            I build starts with my own hobbies.
+          </p>
+
+          <dl className={styles.facts}>
+            {facts.map((fact) => (
+              <div key={fact.label} className={styles.fact}>
+                <dt>{fact.label}</dt>
+                <dd>
+                  {fact.href ? (
+                    <a href={fact.href}>{fact.value}</a>
+                  ) : (
+                    fact.value
+                  )}
+                </dd>
               </div>
             ))}
-          </div>
-          <div className='About-hobbies'>
-            <h5>My Hobbies</h5>
-            <div className='About-icons'>
-              {hobbies.map((hobby) => (
-                <div key={hobby.name}>
-                  <OverlayTrigger
-                    placement='top'
-                    overlay={<Tooltip>{hobby.name}</Tooltip>}
-                  >
-                    <Image
-                      src={hobby.image}
-                      alt={hobby.name}
-                      width={32}
-                      height={32}
-                    />
-                  </OverlayTrigger>{' '}
-                </div>
-              ))}
-            </div>
-          </div>
-        </Col>
-      </Row>
-    </Container>
+          </dl>
+        </div>
+        <div className={styles.panel}>
+          <h3 className={styles.heading}>Skills</h3>
+          <ul className={styles.chips}>
+            {skills.map((skill) => (
+              <li key={skill.name} className={styles.chip}>
+                <Image src={skill.image} alt='' width={20} height={20} />
+                {skill.name}
+              </li>
+            ))}
+          </ul>
+
+          <h3 className={styles.heading}>Hobbies</h3>
+          <ul className={styles.chips}>
+            {hobbies.map((hobby) => (
+              <li key={hobby.name} className={styles.chip}>
+                <FontAwesomeIcon
+                  icon={hobby.icon}
+                  className={styles.hobbyIcon}
+                />
+                {hobby.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }
