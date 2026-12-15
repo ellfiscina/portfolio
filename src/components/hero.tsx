@@ -1,11 +1,14 @@
 'use client';
 
+import {
+  faBookOpen,
+  faGamepad,
+  faLaptopCode,
+  faMitten,
+} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import Image from 'next/image';
 import { TypeAnimation } from 'react-type-animation';
 
-import splash from '@/assets/bg-1.png';
-import portrait from '@/assets/me2.jpg';
 import { socialLinks } from '@/lib/data';
 
 import styles from './hero.module.css';
@@ -13,6 +16,13 @@ import styles from './hero.module.css';
 const heroLinks = socialLinks.filter((link) =>
   ['GitHub', 'LinkedIn'].includes(link.label),
 );
+
+const tiles = [
+  { icon: faLaptopCode, label: 'Code', className: styles.plum },
+  { icon: faBookOpen, label: 'Books', className: styles.lilac },
+  { icon: faGamepad, label: 'Games', className: styles.sage },
+  { icon: faMitten, label: 'Knitting', className: styles.cream },
+];
 
 export default function Hero() {
   return (
@@ -65,22 +75,16 @@ export default function Hero() {
             ))}
           </div>
         </div>
-        <div className={styles.visual}>
-          <Image
-            src={splash}
-            alt=''
-            aria-hidden='true'
-            className={styles.splash}
-            priority
-          />
-          <div className={styles.portrait}>
-            <Image
-              src={portrait}
-              alt='Ellen Fiscina'
-              priority
-              sizes='(min-width: 900px) 440px, 80vw'
-            />
-          </div>
+        <div className={styles.mosaic} aria-hidden='true'>
+          {tiles.map((tile) => (
+            <div
+              key={tile.label}
+              className={`${styles.tile} ${tile.className}`}
+            >
+              <FontAwesomeIcon icon={tile.icon} className={styles.tileIcon} />
+              <span className={styles.tileLabel}>{tile.label}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

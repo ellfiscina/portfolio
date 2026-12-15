@@ -7,15 +7,16 @@ import {
 } from '@fortawesome/free-brands-svg-icons';
 import {
   faBookOpen,
+  faCakeCandles,
   faCode,
+  faGamepad,
+  faMitten,
   faScissors,
 } from '@fortawesome/free-solid-svg-icons';
 import type { StaticImageData } from 'next/image';
 
-import baking from '@/assets/baking.png';
 import emotion from '@/assets/emotion.png';
 import exlibris from '@/assets/exlibris2.png';
-import gaming from '@/assets/gaming.png';
 import cIcon from '@/assets/icons/c.png';
 import cSharp from '@/assets/icons/c-sharp.png';
 import cPlus from '@/assets/icons/cplus.png';
@@ -32,8 +33,6 @@ import ruby from '@/assets/icons/ruby.png';
 import swift from '@/assets/icons/swift.png';
 import typescript from '@/assets/icons/typescript.png';
 import interage from '@/assets/interage.png';
-import knitting from '@/assets/knitting.png';
-import reading from '@/assets/reading.png';
 
 export interface Fact {
   label: string;
@@ -44,6 +43,11 @@ export interface Fact {
 export interface NamedImage {
   name: string;
   image: StaticImageData;
+}
+
+export interface Hobby {
+  name: string;
+  icon: IconDefinition;
 }
 
 export interface FeaturedProject {
@@ -149,11 +153,11 @@ export const skills: NamedImage[] = [
   { name: 'Bash', image: gnuBash },
 ];
 
-export const hobbies: NamedImage[] = [
-  { name: 'Reading', image: reading },
-  { name: 'Gaming', image: gaming },
-  { name: 'Baking', image: baking },
-  { name: 'Knitting', image: knitting },
+export const hobbies: Hobby[] = [
+  { name: 'Reading', icon: faBookOpen },
+  { name: 'Gaming', icon: faGamepad },
+  { name: 'Baking', icon: faCakeCandles },
+  { name: 'Knitting', icon: faMitten },
 ];
 
 export const socialLinks: SocialLink[] = [

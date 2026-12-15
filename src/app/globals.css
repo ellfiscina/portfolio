@@ -1,12 +1,18 @@
 :root {
-  --accent: #f4d03f;
-  --accent-strong: #e2b80f;
-  --accent-ink: #7a5d00;
-  --accent-soft: #fdf6d8;
-  --ink: #1d1d1f;
-  --muted: #5f6368;
-  --line: #e8e6df;
-  --bg: #fbfaf6;
+  /* Palette: https://colorhunt.co/palette/774d78af8eb1b7d0ccf1e3c4 */
+  --plum: #774d78;
+  --lilac: #af8eb1;
+  --sage: #b7d0cc;
+  --cream: #f1e3c4;
+
+  --accent: var(--plum);
+  --accent-strong: #5e3a5f;
+  --accent-ink: var(--plum);
+  --accent-soft: #f1e8f1;
+  --ink: #2a1f2b;
+  --muted: #645a66;
+  --line: #e9e2d6;
+  --bg: #fcf8f0;
   --surface: #ffffff;
   --radius: 18px;
   --shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 8px 24px rgb(0 0 0 / 6%);
@@ -114,8 +120,8 @@ a:focus-visible {
 
 .btn-primary {
   background: var(--accent);
-  color: var(--ink);
-  box-shadow: 0 6px 16px rgb(244 208 63 / 35%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(119 77 120 / 30%);
 }
 
 .btn-primary:hover {

@@ -1,11 +1,11 @@
 .footer {
-  background: var(--ink);
+  background: #2e1f30;
   color: #f5f5f7;
   padding: 96px 0 32px;
 }
 
 .footer :global(.eyebrow) {
-  color: var(--accent);
+  color: var(--sage);
 }
 
 .cta {
@@ -25,7 +25,7 @@
 }
 
 .lead {
-  color: #b8b8be;
+  color: #c9bccb;
   font-size: 1.05rem;
   margin-bottom: 12px;
 }
@@ -62,8 +62,8 @@
 }
 
 .social a:hover {
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--lilac);
+  color: #fff;
 }
 
 .credits {

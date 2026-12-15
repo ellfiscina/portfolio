@@ -28,14 +28,14 @@
   text-decoration: none;
   background:
     radial-gradient(circle at 85% 15%, rgb(255 255 255 / 55%), transparent 45%),
-    linear-gradient(135deg, var(--accent) 0%, #f7e08a 55%, var(--accent-soft) 100%);
+    linear-gradient(135deg, var(--plum) 0%, var(--lilac) 100%);
   padding: 18px 18px 0;
 }
 
 .card:nth-child(2) .preview {
   background:
     radial-gradient(circle at 15% 15%, rgb(255 255 255 / 55%), transparent 45%),
-    linear-gradient(135deg, #f3c7d9 0%, #f9e3ec 55%, #fdf3f7 100%);
+    linear-gradient(135deg, var(--sage) 0%, var(--cream) 100%);
 }
 
 .browserBar {
@@ -88,7 +88,7 @@
 }
 
 .card:nth-child(2) .previewIcon {
-  color: #9c3d64;
+  color: #4f7a73;
 }
 
 .previewTitle {
