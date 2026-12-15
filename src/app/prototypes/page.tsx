@@ -1,6 +1,7 @@
 import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 
 import Contact from '@/components/contact';
 import Nav from '@/components/nav';
@@ -40,20 +41,36 @@ export default function PrototypesPage() {
                   className={styles.preview}
                   aria-label={`Open ${prototype.title} (${host(prototype.url)})`}
                 >
-                  <FontAwesomeIcon
-                    icon={prototype.icon}
-                    className={styles.previewIcon}
-                  />
-                  <span className={styles.previewTitle}>{prototype.title}</span>
-                  <span className={styles.previewTagline}>
-                    {prototype.tagline}
-                  </span>
+                  {prototype.image ? (
+                    <Image
+                      src={prototype.image}
+                      alt={`Screen from ${prototype.title}`}
+                      className={styles.screenshot}
+                      sizes='(min-width: 760px) 50vw, 100vw'
+                    />
+                  ) : (
+                    <>
+                      <FontAwesomeIcon
+                        icon={prototype.icon}
+                        className={styles.previewIcon}
+                      />
+                      <span className={styles.previewTitle}>
+                        {prototype.title}
+                      </span>
+                      <span className={styles.previewTagline}>
+                        {prototype.tagline}
+                      </span>
+                    </>
+                  )}
                 </a>
                 <div className={styles.body}>
                   <div className={styles.meta}>
                     <h2 className={styles.cardTitle}>{prototype.title}</h2>
-                    <time className={styles.date}>{prototype.date}</time>
+                    {prototype.date && (
+                      <time className={styles.date}>{prototype.date}</time>
+                    )}
                   </div>
+                  <p className={styles.tagline}>{prototype.tagline}</p>
                   <p className={styles.description}>{prototype.description}</p>
                   <ul className='tags'>
                     {prototype.tags.map((tag) => (
@@ -68,7 +85,7 @@ export default function PrototypesPage() {
                     rel='noopener noreferrer'
                     className={`btn btn-primary ${styles.open}`}
                   >
-                    Open prototype
+                    {prototype.linkLabel}
                     <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                   </a>
                 </div>

@@ -8,7 +8,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
   gap: 28px;
   list-style: none;
   padding: 0;
@@ -61,6 +61,23 @@
     linear-gradient(135deg, var(--cream) 0%, var(--lilac) 100%);
 }
 
+.preview:has(.screenshot) {
+  height: auto;
+  padding: 20px 20px 0;
+}
+
+.screenshot {
+  width: 100%;
+  height: auto;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -2px 18px rgb(0 0 0 / 12%);
+  transition: transform 0.3s ease;
+}
+
+.card:hover .screenshot {
+  transform: translateY(-3px);
+}
+
 .previewIcon {
   font-size: 2rem;
   margin-bottom: 8px;
@@ -101,6 +118,12 @@
   font-size: 0.85rem;
   color: var(--muted);
   white-space: nowrap;
+}
+
+.tagline {
+  margin-top: -8px;
+  font-weight: 600;
+  color: var(--accent-ink);
 }
 
 .description {
