@@ -1,7 +1,6 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Roboto', sans-serif;
 }
 
 .highlight {
@@ -11,4 +10,8 @@ body {
 .btn-primary {
   background-color: #f4d03f!important;
   border-color: #f4d03f!important;
+}
+/* Was in the old Contact.css, which was loaded even though Contact wasn't rendered. */
+svg {
+  color: #f4d03f;
 }

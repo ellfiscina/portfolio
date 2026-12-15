@@ -71,6 +71,7 @@
 
 .About-image img{
     max-height: 325px;
+    width: auto;
 }
 
 @media only screen and (max-width:600px){
