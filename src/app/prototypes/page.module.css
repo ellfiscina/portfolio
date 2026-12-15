@@ -1,0 +1,136 @@
+.title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 28px;
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 170px;
+  text-decoration: none;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 15%, rgb(255 255 255 / 25%), transparent 45%),
+    linear-gradient(135deg, var(--plum) 0%, var(--lilac) 100%);
+}
+
+.card:nth-child(3n + 2) .preview {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%, rgb(255 255 255 / 45%), transparent 45%),
+    linear-gradient(135deg, var(--sage) 0%, var(--cream) 100%);
+}
+
+.card:nth-child(3n + 3) .preview {
+  color: var(--plum);
+  background:
+    radial-gradient(circle at 85% 85%, rgb(255 255 255 / 45%), transparent 45%),
+    linear-gradient(135deg, var(--cream) 0%, var(--lilac) 100%);
+}
+
+.preview:has(.screenshot) {
+  height: auto;
+  padding: 20px 20px 0;
+}
+
+.screenshot {
+  width: 100%;
+  height: auto;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -2px 18px rgb(0 0 0 / 12%);
+  transition: transform 0.3s ease;
+}
+
+.card:hover .screenshot {
+  transform: translateY(-3px);
+}
+
+.previewIcon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.previewTitle {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.previewTagline {
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px 26px;
+  flex: 1;
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tagline {
+  margin-top: -8px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.description {
+  color: var(--muted);
+}
+
+.open {
+  align-self: flex-start;
+  margin-top: auto;
+}

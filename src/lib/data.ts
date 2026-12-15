@@ -11,6 +11,8 @@ import {
   faCode,
   faGamepad,
   faMitten,
+  faPaintbrush,
+  faPalette,
   faScissors,
 } from '@fortawesome/free-solid-svg-icons';
 import type { StaticImageData } from 'next/image';
@@ -33,6 +35,7 @@ import ruby from '@/assets/icons/ruby.png';
 import swift from '@/assets/icons/swift.png';
 import typescript from '@/assets/icons/typescript.png';
 import interage from '@/assets/interage.png';
+import paintGuide from '@/assets/prototypes/paint-guide.png';
 
 export interface Fact {
   label: string;
@@ -65,6 +68,20 @@ export interface EarlierProject {
   description: string;
   tags: string[];
   image: StaticImageData;
+}
+
+export interface Prototype {
+  title: string;
+  tagline: string;
+  description: string;
+  tags: string[];
+  url: string;
+  /** Text for the card's button, e.g. "Open in Figma". */
+  linkLabel: string;
+  /** Screenshot for the card; without one, the card shows `icon`. */
+  image?: StaticImageData;
+  icon: IconDefinition;
+  date?: string;
 }
 
 export interface SocialLink {
@@ -158,6 +175,23 @@ export const hobbies: Hobby[] = [
   { name: 'Gaming', icon: faGamepad },
   { name: 'Baking', icon: faCakeCandles },
   { name: 'Knitting', icon: faMitten },
+  { name: 'Embroidery', icon: faScissors },
+  { name: 'Painting', icon: faPaintbrush },
+];
+
+// Newest first. Add an entry here to list a new prototype on /prototypes.
+export const prototypes: Prototype[] = [
+  {
+    title: 'Paint Guide',
+    tagline: 'Paint from any photo',
+    description:
+      'A tablet app that turns any photo into a painting plan. Pick your medium (acrylic, watercolour, oil or gouache), how much detail you want and the paints you own, and it builds a palette with a mixing recipe for every colour. Then it walks you through the painting step by step, from the first sketch to the final highlights.',
+    tags: ['Figma', 'Product design', 'Tablet'],
+    url: 'https://www.figma.com/design/m99FuJWvoeqhuS2K0uh1ch',
+    linkLabel: 'Open in Figma',
+    image: paintGuide,
+    icon: faPalette,
+  },
 ];
 
 export const socialLinks: SocialLink[] = [

@@ -57,9 +57,14 @@
   background: var(--accent-soft);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+
   .links a {
-    padding: 8px 10px;
-    font-size: 0.9rem;
+    padding: 8px 9px;
+    font-size: 0.88rem;
   }
 }
