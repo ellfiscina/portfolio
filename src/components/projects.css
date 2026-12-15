@@ -4,6 +4,7 @@
 
 .Projects-card img{
     max-height: 250px;
+    height: auto;
 }
 .card:hover .card-img,
 .card:focus .card-img {
