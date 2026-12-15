@@ -11,7 +11,12 @@ import Tooltip from 'react-bootstrap/Tooltip';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPhone, faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { icons, about, hobbies } from './helpers';
+import me3 from './assets/me3.jpg';
 import "./About.css";
+
+// Vite equivalent of CRA's dynamic require(): resolve every candidate image at build time
+const skillIcons = import.meta.glob('./assets/icons/*.png', { eager: true, import: 'default' });
+const hobbyImages = import.meta.glob('./assets/*.png', { eager: true, import: 'default' });
 
 function About() {
         const [show, setShow] = useState(false);
@@ -20,14 +25,14 @@ function About() {
             if (label === "Phone") {
                 return (
                     <a href="tel:+4676-011-0358" className="About-icon">
-                        <FontAwesomeIcon icon={faPhone} />
+                        <FontAwesomeIcon widthAuto icon={faPhone} />
                     </a>
                 );
             }
             if (label === "Email") {
                 return (
                     <a href="mailto:ellfiscina@gmail.com" className="About-icon">
-                        <FontAwesomeIcon icon={faEnvelope} />
+                        <FontAwesomeIcon widthAuto icon={faEnvelope} />
                     </a>
                 );
             }
@@ -50,7 +55,7 @@ function About() {
                         <Button className="About-btn">Download CV</Button>
                     </Col>
                     <Col className="About-image" xs={12} md={4}>
-                        <Image src={require('./assets/me3.jpg')} fluid />
+                        <Image src={me3} fluid />
                     </Col>
                     <Col className="About-skills" xs={12} md={4}>
                         <h5>My Skills</h5>
@@ -62,7 +67,7 @@ function About() {
                         )} */}
                         <div className="About-skills-icons">
                             {icons.map((icon, i) => 
-                                <div key={i}><img src={require(`./assets/icons/${icon}.png`)} width="32px" /></div>
+                                <div key={i}><img src={skillIcons[`./assets/icons/${icon}.png`]} width="32px" /></div>
                             )}
                         </div>
                         <div className="About-hobbies">
@@ -78,7 +83,7 @@ function About() {
                                             </Tooltip>
                                             }
                                         >
-                                        <img src={require(`./assets/${i}.png`)} ref={target} onClick={() => setShow(!show)} />
+                                        <img src={hobbyImages[`./assets/${i}.png`]} ref={target} onClick={() => setShow(!show)} />
                                         </OverlayTrigger>{' '}
                                     </div>
                                 )}

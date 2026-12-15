@@ -1,14 +1,15 @@
 import React, {Component} from "react";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import "./TopBar.css";
 
 
 export const withRouter = (Component) =>{
     const Wrapper = (props) =>{
-        const history = useNavigate();
-        return <Component history={history} {...props}/>
+        const navigate = useNavigate();
+        const location = useLocation();
+        return <Component navigate={navigate} location={location} {...props}/>
     } 
     return Wrapper;
 }

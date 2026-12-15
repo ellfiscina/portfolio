@@ -1,4 +1,14 @@
+# dependencies
 node_modules
-build/*
-package-lock.json
+
+# production build (published to gh-pages by `npm run deploy`)
+build
+
+# local env files
+.env.local
+.env.*.local
+
+# logs
+npm-debug.log*
+
 .DS_Store

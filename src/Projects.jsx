@@ -2,6 +2,9 @@ import React, { Component } from "react";
 import Container from 'react-bootstrap/Container';
 import CardGroup from 'react-bootstrap/CardGroup';
 import Card from 'react-bootstrap/Card';
+import exlibris2 from "./assets/exlibris2.png";
+import emotion from "./assets/emotion.png";
+import interage from "./assets/interage.png";
 import "./Projects.css";
 
 class Projects extends Component {
@@ -11,7 +14,7 @@ class Projects extends Component {
             <h2 className="Section-title">Some Projects </h2>
             <CardGroup>
                 <Card className="Projects-card">
-                    <Card.Img variant="top" src={require("./assets/exlibris2.png")} />
+                    <Card.Img variant="top" src={exlibris2} />
                     <Card.ImgOverlay>
                         <Card.Title>ExLibris</Card.Title>
                         <Card.Text>
@@ -26,7 +29,7 @@ class Projects extends Component {
                     </Card.ImgOverlay>
                 </Card>
                 <Card className="Projects-card">
-                    <Card.Img variant="top" src={require("./assets/emotion.png")} />
+                    <Card.Img variant="top" src={emotion} />
                     <Card.ImgOverlay>
                         <Card.Title>Emotion.ly</Card.Title>
                         <Card.Text>
@@ -39,7 +42,7 @@ class Projects extends Component {
                     </Card.ImgOverlay>
                 </Card>
                 <Card className="Projects-card">
-                    <Card.Img variant="top" src={require("./assets/interage.png")} />
+                    <Card.Img variant="top" src={interage} />
                     <Card.ImgOverlay>
                         <Card.Title>Company's website</Card.Title>
                         <Card.Text>
