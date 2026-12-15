@@ -20,7 +20,7 @@ Import the repository in Vercel. It detects Next.js automatically; no environmen
 
 ## Editing content
 
-Text, projects, skills, hobbies and social links live in `src/lib/data.ts`. To feature another live project, add an entry to `featuredProjects` with its `url` and `repo`.
+Text, projects, skills, hobbies and social links live in `src/lib/data.ts`. To feature another live project, add an entry to `featuredProjects` with its `url` and `repo`. To list a new prototype on `/prototypes`, add it to the top of `prototypes`; links must be publicly viewable for visitors to open them.
 
 ## Credits
 

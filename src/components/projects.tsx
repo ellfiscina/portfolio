@@ -1,9 +1,14 @@
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
-import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
+import {
+  faArrowRight,
+  faArrowUpRightFromSquare,
+  faFlask,
+} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Image from 'next/image';
+import Link from 'next/link';
 
-import { earlierProjects, featuredProjects } from '@/lib/data';
+import { earlierProjects, featuredProjects, prototypes } from '@/lib/data';
 
 import styles from './projects.module.css';
 
@@ -108,6 +113,23 @@ export default function Projects() {
             </article>
           ))}
         </div>
+
+        <Link href='/prototypes' className={styles.callout}>
+          <span className={styles.calloutIcon} aria-hidden='true'>
+            <FontAwesomeIcon icon={faFlask} />
+          </span>
+          <span className={styles.calloutText}>
+            <strong>Prototypes</strong>
+            <span>
+              Small experiments and ideas I&apos;m trying out (
+              {prototypes.length} so far).
+            </span>
+          </span>
+          <FontAwesomeIcon
+            icon={faArrowRight}
+            className={styles.calloutArrow}
+          />
+        </Link>
       </div>
     </section>
   );

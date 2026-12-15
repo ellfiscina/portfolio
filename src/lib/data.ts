@@ -11,6 +11,8 @@ import {
   faCode,
   faGamepad,
   faMitten,
+  faPaintbrush,
+  faPenNib,
   faScissors,
 } from '@fortawesome/free-solid-svg-icons';
 import type { StaticImageData } from 'next/image';
@@ -65,6 +67,16 @@ export interface EarlierProject {
   description: string;
   tags: string[];
   image: StaticImageData;
+}
+
+export interface Prototype {
+  title: string;
+  tagline: string;
+  description: string;
+  tags: string[];
+  url: string;
+  date: string;
+  icon: IconDefinition;
 }
 
 export interface SocialLink {
@@ -158,6 +170,22 @@ export const hobbies: Hobby[] = [
   { name: 'Gaming', icon: faGamepad },
   { name: 'Baking', icon: faCakeCandles },
   { name: 'Knitting', icon: faMitten },
+  { name: 'Embroidery', icon: faScissors },
+  { name: 'Painting', icon: faPaintbrush },
+];
+
+// Newest first. Add an entry here to list a new prototype on /prototypes.
+export const prototypes: Prototype[] = [
+  {
+    title: 'Skrivövning',
+    tagline: 'Swedish writing practice',
+    description:
+      'Generates a C1-level Swedish writing task (opinion piece, discussion, formal email or reflection) with a grammar focus and a suggested structure. Counts words against a 150–200 target, saves the draft as you type, and copies the text with a feedback prompt ready to paste into a chat.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'In Swedish'],
+    url: 'https://claude.ai/artifact/5QFvqnbYw8rxMgdswWfcYg',
+    date: 'November 2026',
+    icon: faPenNib,
+  },
 ];
 
 export const socialLinks: SocialLink[] = [

@@ -1,7 +1,13 @@
+// Load Font Awesome's CSS with the page instead of injecting it from client
+// JavaScript, so icons are sized correctly on pages with no client components.
+import '@fortawesome/fontawesome-svg-core/styles.css';
 import './globals.css';
 
+import { config } from '@fortawesome/fontawesome-svg-core';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+
+config.autoAddCss = false;
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
