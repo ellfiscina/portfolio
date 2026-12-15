@@ -87,19 +87,19 @@ class Contact extends Component {
           </Col> */}
           {/* <Col>
             <div>
-              <FontAwesomeIcon icon={faMapMarkerAlt} size="2x" /> 
+              <FontAwesomeIcon widthAuto icon={faMapMarkerAlt} size="2x" /> 
               <p>Meu endereço<br/>cep e cidade</p>
             </div>
             <div>
-              <FontAwesomeIcon icon={faPhone} size="2x" /> <p>+46 076 0xx xxxx</p>
+              <FontAwesomeIcon widthAuto icon={faPhone} size="2x" /> <p>+46 076 0xx xxxx</p>
             </div>
           </Col> */}
           <Col>
             <div>
-              <FontAwesomeIcon icon={faAt} size="2x" /> <span>ellfiscina@gmail.com</span>
+              <FontAwesomeIcon widthAuto icon={faAt} size="2x" /> <span>ellfiscina@gmail.com</span>
             </div>
             <div>
-              <FontAwesomeIcon icon={faLinkedinIn} size="2x" /> <a href="https://www.linkedin.com/in/ellen-fiscina-43043a162/">Linkedin</a>
+              <FontAwesomeIcon widthAuto icon={faLinkedinIn} size="2x" /> <a href="https://www.linkedin.com/in/ellen-fiscina-43043a162/">Linkedin</a>
             </div>
           </Col>
         </Row>

@@ -1,5 +1,6 @@
 import React, { Component, useRef } from "react";
 import { TypeAnimation } from 'react-type-animation';
+import me2 from "./assets/me2.JPG";
 import "./Banner.css";
 
 const Banner = () => {
@@ -32,7 +33,7 @@ const Banner = () => {
           wrapper="h1"
           style={{ whiteSpace: 'pre-line', display: 'block', paddingTop: '12rem' }}
         />
-        <img src={require('./assets/me2.JPG')} className="Banner-image" />
+        <img src={me2} className="Banner-image" />
     </div>
   );
 }
