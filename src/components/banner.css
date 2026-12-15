@@ -1,6 +1,6 @@
 .Banner {
     margin-bottom: 60px;
-    background-image: url('./assets/bg-1.png');
+    background-image: url('../assets/bg-1.png');
     background-repeat: no-repeat;
     background-size: 300px 300px;
     background-position-y: bottom;
@@ -21,6 +21,7 @@
 
 .Banner-image {
     width: 50%;
+    height: auto;
 }
 
 @media only screen and (max-width:600px){

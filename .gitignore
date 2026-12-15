@@ -1,12 +1,17 @@
 # dependencies
 node_modules
 
-# production build (published to gh-pages by `npm run deploy`)
-build
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# vercel
+.vercel
 
 # local env files
-.env.local
-.env.*.local
+.env*.local
 
 # logs
 npm-debug.log*
