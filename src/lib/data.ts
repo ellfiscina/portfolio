@@ -111,7 +111,7 @@ export const featuredProjects: FeaturedProject[] = [
     title: 'TBR Sorter',
     tagline: 'Find your next read',
     description:
-      'A to-be-read queue with Google sign-in. Add books, drag them into order, or let the app pick your next read at random. Covers come from Open Library.',
+      'A to-be-read list with Google sign-in. Add one book or paste a batch of ISBNs, and the details and covers come from Open Library. Drag books into order or sort the list, keep series together, undo a removal, and let the app pick your next read.',
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'NextAuth'],
     url: 'https://tbr-sorter.vercel.app',
     repo: 'https://github.com/ellfiscina/tbr-sorter',
@@ -119,13 +119,23 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     title: 'Thread Stash',
-    tagline: 'Control your stash of embroidery floss',
+    tagline: 'Your thread stash, beautifully organised',
     description:
-      'Browse floss by collection, track the threads each embroidery project needs, and work out fabric size and skein usage with built-in calculators.',
+      'An inventory of embroidery floss, organised by brand. Track the threads each project uses, work out how much fabric a design needs from its stitch count, and estimate how many skeins it will take.',
     tags: ['Next.js', 'TypeScript', 'Bootstrap', 'Sass', 'PostgreSQL'],
     url: 'https://thread-stash-phi.vercel.app',
     repo: 'https://github.com/ellfiscina/thread-stash',
     icon: faScissors,
+  },
+  {
+    title: 'Paint Guide',
+    tagline: 'Paint from any photo',
+    description:
+      'Add a reference photo and it opens in one studio screen: crop it, turn it into a sketch with a grid, or simplify it into flat blocks of colour. Every colour comes with a mixing recipe for the paints you own. The image processing runs in the browser with classic algorithms, so photos never leave the device, and it works offline on a tablet.',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Web Workers', 'Vitest'],
+    url: 'https://painting-guide-hazel.vercel.app',
+    repo: 'https://github.com/ellfiscina/painting-guide',
+    icon: faPalette,
   },
 ];
 
@@ -185,7 +195,7 @@ export const prototypes: Prototype[] = [
     title: 'Paint Guide',
     tagline: 'Paint from any photo',
     description:
-      'A tablet app that turns any photo into a painting plan. Pick your medium (acrylic, watercolour, oil or gouache), how much detail you want and the paints you own, and it builds a palette with a mixing recipe for every colour. Then it walks you through the painting step by step, from the first sketch to the final highlights.',
+      'The first design for a tablet app that turns any photo into a painting plan: pick your medium, level of detail and paints, get a palette with a mixing recipe for every colour, then follow the painting step by step. It has since become a real app, Paint Guide, which keeps the palette and recipes but trades the step-by-step walkthrough for a single studio screen.',
     tags: ['Figma', 'Product design', 'Tablet'],
     url: 'https://www.figma.com/design/m99FuJWvoeqhuS2K0uh1ch',
     linkLabel: 'Open in Figma',
