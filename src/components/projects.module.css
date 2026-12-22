@@ -1,6 +1,6 @@
 .featured {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 28px;
   margin-top: 48px;
 }
@@ -36,6 +36,12 @@
   background:
     radial-gradient(circle at 15% 15%, rgb(255 255 255 / 55%), transparent 45%),
     linear-gradient(135deg, var(--sage) 0%, var(--cream) 100%);
+}
+
+.card:nth-child(3) .preview {
+  background:
+    radial-gradient(circle at 50% 0%, rgb(255 255 255 / 55%), transparent 45%),
+    linear-gradient(135deg, var(--lilac) 0%, var(--cream) 100%);
 }
 
 .browserBar {
@@ -236,11 +242,23 @@
   transform: translateX(4px);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+  .featured {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
   .featured {
     grid-template-columns: 1fr;
   }
+}
 
+@media (max-width: 900px) {
   .earlier {
     grid-template-columns: repeat(2, 1fr);
   }
