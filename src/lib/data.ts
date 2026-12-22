@@ -119,9 +119,9 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     title: 'Thread Stash',
-    tagline: 'Control your stash of embroidery floss',
+    tagline: 'Your thread stash, beautifully organised',
     description:
-      'Browse floss by collection, track the threads each embroidery project needs, and work out fabric size and skein usage with built-in calculators.',
+      'An inventory of embroidery floss, organised by brand. Track the threads each project uses, work out how much fabric a design needs from its stitch count, and estimate how many skeins it will take.',
     tags: ['Next.js', 'TypeScript', 'Bootstrap', 'Sass', 'PostgreSQL'],
     url: 'https://thread-stash-phi.vercel.app',
     repo: 'https://github.com/ellfiscina/thread-stash',
